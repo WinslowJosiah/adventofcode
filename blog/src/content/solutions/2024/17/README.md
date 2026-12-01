@@ -226,7 +226,7 @@ by noticing some non-trivial features of the puzzle input.[^non-trivial-features
 In other words... what is our program _actually_ doing?
 
 [^non-trivial-features]: This is something I [usually](/solutions/2023/day/8)
-[don't](/solutions/2023/day/20) [like](/solutions/2023/day/21) in an Advent of
+[don't](/solutions/2023/day/21) [like](/solutions/2023/day/21) in an Advent of
 Code puzzle, but this time I'll let it slide. It was _way_ more obvious to me
 for today's puzzle that inspecting the input would be necessary.
 
