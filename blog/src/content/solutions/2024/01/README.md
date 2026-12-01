@@ -6,8 +6,6 @@ slug: 2024/day/1
 pub_date: "2026-04-10"
 # concepts: []
 ---
-## Part 1
-
 Happy 10th anniversary of Advent of Code!
 
 My first Advent of Code was in 2023, and so I was excited to participate again
@@ -25,7 +23,7 @@ others. And I hope you enjoy _all_ of them.
 
 Let's get solving!
 
----
+## Part 1
 
 Each line has a pair of numbers, and we want to create two lists from them: one
 with the numbers on the left, and one with the numbers on the right. We can do
