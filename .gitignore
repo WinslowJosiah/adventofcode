@@ -10,6 +10,8 @@ config.ini
 drakaina_formatted.py
 # The Brahminy (2025), before being one-line-ified
 brahminy_formatted.py
+# The Barbados (2026), before being one-line-ified
+barbados_formatted.py
 
 
 # [Auto-generated Python .gitignore stuff]
