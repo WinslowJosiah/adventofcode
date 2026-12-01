@@ -79,7 +79,7 @@ A full introduction to the ins and outs of the heap data structure is way beyond
 the scope of this puzzle; the only two functions we need to know about for our
 purposes are [`heapq.nlargest()`](https://docs.python.org/3/library/heapq.html#heapq.nlargest)
 and [`heapq.nsmallest()`](https://docs.python.org/3/library/heapq.html#heapq.nsmallest).
-They do exactly what they say they do: they list the `n` smallest/largest items
+They do exactly what they say they do: they list the `n` largest/smallest items
 of an iterable. And just like similar functions such as `sorted()`, `min()`, and
 `max()`, they let you provide an optional `key` argument to order the items by a
 custom comparison key instead of their actual value.
@@ -103,7 +103,7 @@ _could_ return `None` instead of an `int`.
 ```
 
 Now to rework our solution to use these two functions instead (remembering that
-we want to return _both_ ID lists' products as the answer)...
+we want to return _both_ ID lists' products as the answers)...
 
 ```py title="2026\day01\solution.py" ins={2,9} ins="solve" ins="tuple[int, int]" ins="nlargest(3, counts, key=lambda n: counts[n])" ins=", prod(three_least_common)"
 from collections import Counter
@@ -120,4 +120,4 @@ class Solution(IntSplitSolution):
 
 ...and would you look at that, we're _already_ finished with Day 1! How
 refreshing, especially since it gave me a chance to showcase two functions I
-liked from `heapq`.
+like from `heapq`.
