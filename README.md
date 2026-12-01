@@ -92,7 +92,8 @@ or [my email](mailto:winslowjosiah@gmail.com).
     - [ ] 2021
     - [ ] 2022
     - [x] 2023
-    - [ ] 2024 _(have solved; have not explained on new blog)_
+    - [x] 2024
     - [x] 2025
+    - [ ] 2026 (in-progress)
 - [x] Automatically retrieve my puzzle input
 - [ ] Automatically submit my answers to the Advent of Code website
