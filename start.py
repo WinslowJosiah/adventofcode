@@ -27,7 +27,9 @@ PARSER.add_argument(
 
 def wait_until_unlock(year: int, day: int) -> bool:
     # AoC unlocks at midnight EST (UTC-5)
-    unlock_time = datetime(year, 12, day, 5, 0, 0, tzinfo=timezone.utc)
+    # HACK Sometimes my clock desyncs ever so slightly, so I give this
+    # time a 3-second buffer.
+    unlock_time = datetime(year, 12, day, 5, 0, 3, tzinfo=timezone.utc)
 
     while True:
         now = datetime.now(timezone.utc)
