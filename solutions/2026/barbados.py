@@ -12,11 +12,12 @@ https://github.com/savbell/advent-of-code-one-liners
 Size breakdown (not counting the `z` input filename dict):
 |  Section  | Size |
 | :-------: | ---: |
-|   start   |   50 |
+|   start   |   53 |
 |  Day 01   |   91 |
-|    end    |   44 |
-|  commas   |    0 |
-| **TOTAL** |  185 |
+|  Day 02   |  127 |
+|    end    |   48 |
+|  commas   |    1 |
+| **TOTAL** |  320 |
 """
 
 # NOTE Ensure your input files exist at these locations. (I only put
@@ -37,4 +38,4 @@ z = {
 }
 
 # THE BARBADOS
-(lambda ma,_i,_m,_o,_s:[*_m(lambda a:print(*a()),[lambda:("Day 1:",*_m(ma.prod,[(a:=_s({*(b:=[*_m(_i,_o(z[1]))])},key=b.count))[-3:],a[:3]]))])])(__import__("math"),int,map,open,sorted)
+(lambda ma,_i,_m,_o,_s,_u:[*_m(lambda a:print(*a()),[lambda:("Day 1:",*_m(ma.prod,[(a:=_s({*(b:=[*_m(_i,_o(z[1]))])},key=b.count))[-3:],a[:3]])),lambda:((B:=[*_m("rvbgyo".find,_o(z[2]).read().strip())])and"Day 2:",*[_u(6-(b-a)%6 for a,b in zip([0]+a,a))for a in[B,_s(B)]])])])(__import__("math"),int,map,open,sorted,sum)
