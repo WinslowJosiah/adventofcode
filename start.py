@@ -49,7 +49,14 @@ def wait_until_unlock(year: int, day: int) -> bool:
                 f"Puzzle unlocking in {seconds_remaining} second(s)..."
             )
 
-        sleep(1 if seconds_remaining < 60 else 10)
+        # REVIEW What exact gradation do I want in sleep times?
+        if seconds_remaining >= 60 * 10:
+            sleep_seconds = 60
+        elif seconds_remaining >= 60:
+            sleep_seconds = 15
+        else:
+            sleep_seconds = 1
+        sleep(sleep_seconds)
 
     print("Puzzle unlocked!")
     return True
