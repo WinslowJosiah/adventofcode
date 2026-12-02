@@ -76,21 +76,21 @@ Our goal now is to rearrange the robot's instructions to make it move the
 _longest_ total distance. Other than that, the process of calculating this
 distance is the same, so we can factor it out into its own function.
 
-```py title="2026\day02\solution.py" ins={1,5,10,12-14}
+```py title="2026\day02\solution.py" ins={1,4-5,10,12-14}
 from collections.abc import Sequence
 ...
 
-class Solution(TextSolution):
-    def _solve(self, program: Sequence[str]) -> int:
-        ...  # Part 1 code from before
+def program_distance(program: Sequence[str]) -> int:
+    ...  # Part 1 code from before
 
+class Solution(TextSolution):
     def part_1(self) -> int:
         program = self.input.strip()
-        return self._solve(program)
+        return program_distance(program)
 
     def part_2(self) -> int:
         ...  # TODO Add prepare-reordered-program code
-        return self._solve(program)
+        return program_distance(program)
 
 ```
 
@@ -114,11 +114,10 @@ _fourth_ longest possible distance between two colors.
 - etc.
 
 So to maximize the robot's total distance, the best order for its instructions
-is all `r`s first, then all `v`s second, then all `b`s third, then all `g`s
-fourth, and so on going _backwards_ throughout the pattern of colors. We can
-sort the robot's program this way by first building a list of colors in this
-best order, then sorting using that list's [`index()`](https://docs.python.org/3/builtins/stdtypes.html#sequence.index)
-method as a sorting key.
+is _descending order by distance from the start_. We can easily use [`sorted()`](https://docs.python.org/3/builtins/functions.html#sorted)
+to achieve this ordering, by setting `reverse` to `True` and setting `key` to
+the distance-calculating function from before (which, in this case, will operate
+on each instruction _individually_).
 
 ```py title="2026\day02\solution.py" ins={6-11}
 ...
@@ -127,21 +126,15 @@ class Solution(TextSolution):
     ...
     def part_2(self) -> int:
         # NOTE We want same colors grouped together to maximize full
-        # loops, and we want the groups ordered going backwards around
-        # the color cycle to maximize the distance between each group.
-        # This starts at the first color (color #0) and goes backwards.
-        color_order = [COLORS[-i] for i in range(len(COLORS))]
-        program = sorted(self.input.strip(), key=color_order.index)
-        return self._solve(program)
+        # loops, and we want the groups in descending order of distance
+        # from the start to maximize the distance between groups.
+        program = sorted(
+            self.input.strip(),
+            key=program_distance,
+            reverse=True,
+        )
+        return program_distance(program)
 ```
-
-:::attention
-Using `COLORS[-i]` in the way I did may _look_ like a bug. But in fact, it
-_does_ give us the exact ordering we want; first `COLORS[0]` (`r`), then
-`COLORS[-1]` (`v`), then `COLORS[-2]` (`b`), then `COLORS[-3]` (`g`), and so on.
-This is the most succinct possible way I can think of to express this ordering,
-though it is a bit of a hack.
-:::
 
 The robot is now well-equipped to move as far along the farmland as it can go --
 and we barely had to change a thing from Part 1!
