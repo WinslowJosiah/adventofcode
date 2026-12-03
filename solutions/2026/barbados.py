@@ -12,12 +12,13 @@ https://github.com/savbell/advent-of-code-one-liners
 Size breakdown (not counting the `z` input filename dict):
 |  Section  | Size |
 | :-------: | ---: |
-|   start   |   53 |
+|   start   |   56 |
 |  Day 01   |   91 |
 |  Day 02   |  127 |
-|    end    |   48 |
-|  commas   |    1 |
-| **TOTAL** |  320 |
+|  Day 03   |  173 |
+|    end    |   58 |
+|  commas   |    2 |
+| **TOTAL** |  507 |
 """
 
 # NOTE Ensure your input files exist at these locations. (I only put
@@ -38,4 +39,4 @@ z = {
 }
 
 # THE BARBADOS
-(lambda ma,_i,_m,_o,_s,_u:[*_m(lambda a:print(*a()),[lambda:("Day 1:",*_m(ma.prod,[(a:=_s({*(b:=[*_m(_i,_o(z[1]))])},key=b.count))[-3:],a[:3]])),lambda:((B:=[*_m("rvbgyo".find,_o(z[2]).read().strip())])and"Day 2:",*[_u(6-(b-a)%6 for a,b in zip([0]+a,a))for a in[B,_s(B)]])])])(__import__("math"),int,map,open,sorted,sum)
+(lambda ma,_e,_i,_m,_o,_s,_u:[*_m(lambda a:print(*a()),[lambda:("Day 1:",*_m(ma.prod,[(a:=_s({*(b:=[*_m(_i,_o(z[1]))])},key=b.count))[-3:],a[:3]])),lambda:((B:=[*_m("rvbgyo".find,_o(z[2]).read().strip())])and"Day 2:",*[_u(6-(b-a)%6 for a,b in zip([0]+a,a))for a in[B,_s(B)]]),lambda:((C:={(a,c)for a,b in _e(_o(z[3]))for c,d in _e(b)if"#"==d})and"Day 3:",_u(a:=[a==c for a,b in C for c,d in C-{(a,b)}if{(a+d-b,b+a-c),(c+d-b,d+a-c)}<C])//2,len(a)//4)])])(__import__("math"),enumerate,int,map,open,sorted,sum)
