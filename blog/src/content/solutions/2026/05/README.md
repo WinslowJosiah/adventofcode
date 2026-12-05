@@ -322,18 +322,18 @@ So let's ask Part 1's question again: which values can we reach with up to three
 button presses? We can answer this question with a simple [generator expression](https://docs.python.org/3/glossary.html#term-generator-expression),
 now that we have these button press counts stored alongside these values.
 
-```py title="2026\day05\solution.py"
+```py title="2026\day05\solution.py" ins={6-10} ins="sum(reachable_in_up_to_3), "
 ...
 
 class Solution(TextSolution):
     def solve(self) -> tuple[int, int]:
         ...
-        reachable_in_3_or_less = (
+        reachable_in_up_to_3 = (
             value
             for value, num_presses in reachable.items()
             if num_presses <= 3
         )
-        return sum(reachable_in_3_or_less), sum(reachable)
+        return sum(reachable_in_up_to_3), sum(reachable)
 ```
 
 This allows us to _completely_ eliminate that Part 1 implementation from before![^max-value]
