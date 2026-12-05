@@ -285,7 +285,7 @@ _values_ in the `deque`, but also the _number of presses_ it took to get there
 adding 1 to the number of presses whenever we reach a new result -- but it's not
 too bad.
 
-```py title="2026\day05\solution.py" ins="solve" ins="tuple[int, int]" ins="dict[int, int]", ": 0" ins=".items()" ins=/value(, num_presses)/ ins="in one more press" ins=/(\\[)result(\\] = num_presses \\+ 1)/ ins=/(\\()result(, num_presses \\+ 1\\))/
+```py title="2026\day05\solution.py" ins="solve" ins="tuple[int, int]" ins="dict[int, int]" ins=": 0" ins=".items()" ins=/value(, num_presses)/ ins="in one more press" ins=/(\\[)result(\\] = num_presses \\+ 1)/ ins=/(\\()result(, num_presses \\+ 1\\))/
 ...
 
 class Solution(TextSolution):
