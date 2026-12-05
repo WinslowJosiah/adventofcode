@@ -4,7 +4,7 @@ day: 5
 title: "Rhythmic Factory"
 slug: 2026/day/5
 pub_date: "2026-12-05"
-# concepts: []
+# concepts: [higher-order-functions]
 ---
 ## Part 1
 
@@ -40,7 +40,11 @@ def parse_buttons(text: str) -> list[Button]:
 ```
 
 Now to actually figure out how to create a button function for each kind of
-label. Rather than a big `if`-`elif`-`else` chain, it'll be more [beautiful](https://pep20.org/#beautiful)
+label. The place I'll be creating these button functions is in another function
+-- which makes it a [higher-order function](https://en.wikipedia.org/wiki/Higher-order_function),
+because it's a function that returns functions.
+
+Rather than a big `if`-`elif`-`else` chain, it'll be more [beautiful](https://pep20.org/#beautiful)
 in my opinion to use the [`match`](https://peps.python.org/pep-0636/) statement.
 Here's how you'd use it to create a `case` for each button type; I've ordered
 the cases this way to make them go from most specific to least specific, as is
