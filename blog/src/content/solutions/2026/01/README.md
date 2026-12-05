@@ -67,7 +67,18 @@ What a nice and easy start to the day!
 ## Part 2
 
 Turns out the elves also want the three _least_ common IDs. Oof, `Counter`
-doesn't have a `least_common()` method for _that_.
+doesn't have a `least_common()` method for _that_.[^most-common-no-args]
+
+[^most-common-no-args]: As it turns out, `Counter.most_common()` _can_ give us
+the least common items in the counter; if you call that method with no
+arguments, then _all_ items and counts from the `Counter` are returned from most
+common to least common. Indeed, many Python solutions I saw for today's Part 2
+ended up taking the last three items from the full `most_common()` list.
+
+    I could've just done this myself, and I heavily considered it. But I liked
+    the [beautiful](https://pep20.org/#beautiful) symmetry of the names
+    `nlargest()` and `nsmallest()`, and I don't talk about those functions (or
+    indeed, the `heapq` module) often enough.
 
 So instead, let's turn our attention to an underrated part of the Python
 standard library: the [`heapq`](https://docs.python.org/3/library/heapq.html)
