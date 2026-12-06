@@ -17,9 +17,10 @@ Size breakdown (not counting the `z` input filename dict):
 |  Day 02   |  131 |
 |  Day 03   |  172 |
 |  Day 04   |  163 |
+|  Day 05   |  373 |
 |    end    |   28 |
-|  commas   |    3 |
-| **TOTAL** |  645 |
+|  commas   |    4 |
+| **TOTAL** | 1019 |
 """
 
 # NOTE Ensure your input files exist at these locations. (I only put
@@ -40,4 +41,4 @@ z = {
 }
 
 # THE BARBADOS
-(lambda _e,_m,_o,_u:[*_m(lambda a:print(*a()),[lambda:("Day 1:",(a:=sorted({*(b:=[*_m(int,_o(z[1]))])},key=b.count))[0]*a[1]*a[2],a[-3]*a[-2]*a[-1]),lambda:((B:=[*_m("rvbgyo".find,_o(z[2]).read().strip())])and"Day 2:",*[_u(6-(b-a)%6 for a,b in zip([0]+a,a))for a in[B,sorted(B)]]),lambda:((C:={(a,c)for a,b in _e(_o(z[3]))for c,d in _e(b)if".">d})and"Day 3:",_u(a:=[a==c for a,b in C for c,d in C-{(a,b)}if{(a+d-b,b+a-c),(c+d-b,d+a-c)}<C])//2,len(a)//4),lambda:((D:=[*_m(str.strip,_o(z[4]))])and"Day 4:",*[_u(next(a for a,_ in _e(c,1)if all(3>len({*c[b::a],"?"})for b,_ in _e(c)))for c in d)for d in[D,["".join(D)]]])])])(enumerate,map,open,sum)
+(lambda _e,_m,_o,_u:[*_m(lambda a:print(*a()),[lambda:("Day 1:",(a:=sorted({*(b:=[*_m(int,_o(z[1]))])},key=b.count))[0]*a[1]*a[2],a[-3]*a[-2]*a[-1]),lambda:((B:=[*_m("rvbgyo".find,_o(z[2]).read().strip())])and"Day 2:",*[_u(6-(b-a)%6 for a,b in zip([0]+a,a))for a in[B,sorted(B)]]),lambda:((C:={(a,c)for a,b in _e(_o(z[3]))for c,d in _e(b)if".">d})and"Day 3:",_u(a:=[a==c for a,b in C for c,d in C-{(a,b)}if{(a+d-b,b+a-c),(c+d-b,d+a-c)}<C])//2,len(a)//4),lambda:((D:=[*_m(str.strip,_o(z[4]))])and"Day 4:",*[_u(next(a for a,_ in _e(c,1)if all(3>len({*c[b::a],"?"})for b,_ in _e(c)))for c in d)for d in[D,["".join(D)]]]),lambda:((E:=_o(z[5]).read().split(),a:=[*range(10)])and"Day 5:",*[_u([b:={0},c:={-1},[[d:={e for f in E for g in b-c if(e:=int(({"oct":oct(g)[2:],"bksp":g/10}|{f"{h}":g*10+h for h in a}|{f"*{h}":g*h for h in a}|{f"/{h}":g/h for h in a[1:]}|{f"{h}->{i}":f"{g}".replace(f"{h}",f"{i}")for h in a for i in a})[f[1:-1]]))<1e4},c:=c|b,b:=b|d]for _ in[0]*f]]and b)for f in[3,20]])])])(enumerate,map,open,sum)
