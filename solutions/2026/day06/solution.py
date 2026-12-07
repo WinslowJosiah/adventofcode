@@ -138,18 +138,16 @@ def find_target[Node](
         for sign_x in (1, -1)
         for sign_y in (1, -1)
     ]
-    # Build transformed versions of the required nodes' points
-    transformations = [
-        {
+
+    for symmetry in symmetries:
+        # Apply this symmetry to each of the required nodes' points
+        node_map = {
             node: apply_symmetry(symmetry, point)
             for node, point in required_points.items()
         }
-        for symmetry in symmetries
-    ]
 
-    for node_map in transformations:
         # NOTE Once the anchors are placed correctly, they'll all have
-        # some constant offset from their expected coordinates. Once
+        # some constant offset from their expected coordinates. And if
         # this offset is found, it can be added to the target point to
         # get its coordinates.
         offsets = {
