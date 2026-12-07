@@ -68,8 +68,9 @@ def build_grid[Node](graph: Graph[Node]) -> tuple[Grid[Node], int]:
         walk_along_border(graph, starting_corner, neighbor)
         for neighbor in graph[starting_corner]
     )
-    # Grid should be square
-    assert len(horizontal_border) == len(vertical_border)
+    assert (
+        len(horizontal_border) == len(vertical_border)
+    ), "grid is not square"
     grid_size = len(horizontal_border)
 
     # Populate first row/column of grid
@@ -187,14 +188,16 @@ class Solution(StrSplitSolution):
         graph = parse_graph(self.input)
         grid, grid_size = build_grid(graph)
 
+        # Print grid for debugging
         if self.debugging:
-            # Debug: print grid
             for y in range(grid_size):
                 self.debug(
                     ", ".join(f"{grid[x, y]:4}" for x in range(grid_size))
                 )
 
-        assert grid_size % 2 == 1  # Grid should have an exact midpoint
+        assert (
+            grid_size % 2 == 1
+        ), f"a {grid_size}-size grid has no exact midpoint"
         midpoint = grid_size // 2
         middle_node = grid[midpoint, midpoint]
 
