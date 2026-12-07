@@ -45,12 +45,13 @@ def walk_along_border[Node](
         border.append(current_node)
         # If at a corner node (i.e. 2 neighbors), the walk is done
         if len(graph[current_node]) == 2:
-            return border
+            break
         # Walk to next corner/edge node (without retracing our steps)
         previous_node, current_node = current_node, next(
             next_node for next_node in graph[current_node]
             if next_node != previous_node and len(graph[next_node]) <= 3
         )
+    return border
 
 
 def build_grid[Node](graph: Graph[Node]) -> tuple[Grid[Node], int]:
