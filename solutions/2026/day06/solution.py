@@ -43,7 +43,7 @@ def walk_along_border[Node](
     previous_node, current_node = start, first_neighbor
     while True:
         border.append(current_node)
-        # If at a corner node (i.e. 2 neighbors), the walk is done
+        # If at a corner node (which has 2 neighbors), the walk is done
         if len(graph[current_node]) == 2:
             break
         # Walk to next corner/edge node (without retracing our steps)
@@ -59,7 +59,7 @@ def build_grid[Node](graph: Graph[Node]) -> tuple[Grid[Node], int]:
     Build a grid from a graph that has the structure of a complete grid.
     An arbitrary orientation of the grid will be chosen.
     """
-    # Choose arbitrary corner (i.e. 2 neighbors) to place at top left
+    # Choose arbitrary corner (which has 2 neighbors) at top left
     starting_corner = next(
         node for node, neighbors in graph.items()
         if len(neighbors) == 2
@@ -100,13 +100,13 @@ def build_grid[Node](graph: Graph[Node]) -> tuple[Grid[Node], int]:
 
 # NOTE There are 8 symmetries of the square, which we can think of as
 # choosing whether or not to do any of three transformations:
-# - Swap X and Y (diagonal flip)
 # - Negate X (horizontal flip)
-# - Negate Y (horizontal flip)
+# - Negate Y (vertical flip)
+# - Swap X and Y (diagonal flip)
 class Symmetry(NamedTuple):
-    swap_axes: bool
     sign_x: Literal[1, -1]
     sign_y: Literal[1, -1]
+    swap_axes: bool
 
 
 def apply_symmetry(symmetry: Symmetry, point: GridPoint) -> GridPoint:
@@ -133,21 +133,19 @@ def find_target[Node](
         if node in required_nodes
     }
 
-    # Define all possible symmetries of the grid
+    # Check all possible symmetries of the grid
     symmetries = [
-        Symmetry(swap_axes, sign_x, sign_y)
-        for swap_axes in (False, True)
+        Symmetry(sign_x, sign_y, swap_axes)
         for sign_x in (1, -1)
         for sign_y in (1, -1)
+        for swap_axes in (False, True)
     ]
-
     for symmetry in symmetries:
         # Apply this symmetry to each of the required nodes' points
         node_map = {
             node: apply_symmetry(symmetry, point)
             for node, point in required_points.items()
         }
-
         # NOTE Once the anchors are placed correctly, they'll all have
         # some constant offset from their expected coordinates. And if
         # this offset is found, it can be added to the target point to
@@ -190,19 +188,13 @@ class Solution(StrSplitSolution):
         grid, grid_size = build_grid(graph)
 
         # Print grid for debugging
-        if self.debugging:
-            for y in range(grid_size):
-                self.debug(
-                    ", ".join(f"{grid[x, y]:4}" for x in range(grid_size))
-                )
+        for y in range(grid_size):
+            self.debug(", ".join(f"{grid[x, y]:4}" for x in range(grid_size)))
 
-        assert (
-            grid_size % 2 == 1
-        ), f"a {grid_size}-size grid has no exact midpoint"
+        assert grid_size % 2 == 1, f"no exact midpoint for size {grid_size}"
         midpoint = grid_size // 2
         middle_node = grid[midpoint, midpoint]
 
-        data = self.TEST_DATA if self.testing else self.PUZZLE_DATA
-        target_point = find_target(grid, data.anchors, data.target)
-
+        anchors, target = self.TEST_DATA if self.testing else self.PUZZLE_DATA
+        target_point = find_target(grid, anchors, target)
         return middle_node, ",".join(map(str, target_point))
