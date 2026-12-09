@@ -54,7 +54,7 @@ from collections import Iterable
 class UnionFind[T]:
     def __init__(self, items: Iterable[T]):
         items_list = list(items)
-        # NOTE An item is "its own parent" if and only if it is a root.
+        # NOTE An item is a root if and only if it is "its own parent".
         self.parent = {item: item for item in items_list}
         # Track the size of each tree at its root
         self.size = {item: 1 for item in items_list}
