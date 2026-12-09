@@ -41,16 +41,16 @@ class Equation:
             if coeff != 0
         }
 
-    def scaled(self, factor: Fraction) -> Equation:
+    def scaled(self, factor: Fraction) -> Self:
         """
         Return another version of this equation scaled up by `factor`.
         """
-        return Equation(
+        return type(self)(
             terms={name: coeff * factor for name, coeff in self.terms.items()},
             const=(self.const[0] * factor, self.const[1] * factor),
         )
 
-    def __isub__(self, other: Equation) -> Self:
+    def __isub__(self, other: Self) -> Self:
         # HACK This line protects against the "self is other" case;
         # otherwise, both self and other would change.
         other_terms_items = list(other.terms.items())
