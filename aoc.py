@@ -226,7 +226,7 @@ def benchmark_solution(solution: BaseSolution[Any], benchmark: int):
         # HACK Nothing should be printed while benchmarking; to ensure
         # this, we use context managers to redirect STDOUT to the "null
         # device".
-        with open(os.devnull, "w") as fnull:
+        with open(os.devnull, "w", errors="ignore") as fnull:
             with redirect_stdout(fnull):
                 solution_time = timer.timeit(number=benchmark)
     except AocException:
