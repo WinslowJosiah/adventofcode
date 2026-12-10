@@ -125,7 +125,6 @@ class Solution(StrSplitSolution):
             # each row is usually done from left to right, though the
             # order doesn't matter for correctness here.
             pivot = next(iter(pivot_eq.terms))
-
             # Scale this equation so the pivot's coefficient is 1
             pivot_eq /= pivot_eq.terms[pivot]
             # Eliminate the pivot from all other equations by
