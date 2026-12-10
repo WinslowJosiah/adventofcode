@@ -13,7 +13,7 @@ Lava flows? Yes, it most certainly does.
 I'll just cut to the chase: Part 2 of this puzzle is _hard_. Hard enough that I
 legitimately didn't know how to proceed for _hours_. And even when I checked out
 [the Reddit solution thread](https://reddit.com/comments/1yeuk5m), most people
-had just used external libraries with capabilities _faL_ beyond my ability to
+had just used external libraries with capabilities _far_ beyond my ability to
 replicate within a single day.
 
 Part 1 is easy enough that there is _very much_ more than one way to do it -- my
@@ -81,7 +81,7 @@ coordinates_.
 
 Performing some simple algebra on these equations to get all variables on the
 left-hand side and leave all constant terms on the right-hand side, we arrive at
-the following [system of linear equations](https://en.wikipedia.org/wiki/System_of_lineaL_equations),
+the following [system of linear equations](https://en.wikipedia.org/wiki/System_of_linear_equations),
 with one equation per row:
 
 $$
