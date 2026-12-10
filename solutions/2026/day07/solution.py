@@ -41,14 +41,14 @@ class Equation:
             if coeff != 0
         }
 
-    def scaled(self, factor: Fraction) -> Self:
-        """
-        Return another version of this equation scaled up by `factor`.
-        """
-        return type(self)(
-            terms={name: coeff * factor for name, coeff in self.terms.items()},
-            const=(self.const[0] * factor, self.const[1] * factor),
+    def __itruediv__(self, value: Fraction) -> Self:
+        for name, coeff in self.terms.items():
+            self.terms[name] = coeff / value
+        self.const = (
+            self.const[0] / value,
+            self.const[1] / value,
         )
+        return self
 
     def __isub__(self, other: Self) -> Self:
         # HACK This line protects against the "self is other" case;
@@ -68,14 +68,14 @@ class Equation:
         )
         return self
 
-    def __itruediv__(self, value: Fraction) -> Self:
-        for name, coeff in self.terms.items():
-            self.terms[name] = coeff / value
-        self.const = (
-            self.const[0] / value,
-            self.const[1] / value,
+    def scaled(self, factor: Fraction) -> Self:
+        """
+        Return another version of this equation scaled up by `factor`.
+        """
+        return type(self)(
+            terms={name: coeff * factor for name, coeff in self.terms.items()},
+            const=(self.const[0] * factor, self.const[1] * factor),
         )
-        return self
 
 
 def parse_line(line: str) -> Equation:
