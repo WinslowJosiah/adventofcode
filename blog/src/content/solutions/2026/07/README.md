@@ -597,7 +597,7 @@ reframe the answer to two similar questions.
 [^no-elimination]: I could only find a few solutions that _didn't_ use
 elimination to solve today's puzzle, such as the ones from Redditors
 [`u/_garden_gnome_`](https://reddit.com/comments/1yeuk5m/comment/19ts5hb0z7erk)
-and [`u/4HbQ` on Reddit](https://reddit.com/comments/1yeuk5m/comment/19tr04e2qgghs).
+and [`u/4HbQ`](https://reddit.com/comments/1yeuk5m/comment/19tr04e2qgghs).
 Though in this case, if you know even _basic_ algebra, elimination is probably
 the [easier](https://pep20.org/#easy) solution to come up with and explain.
 
