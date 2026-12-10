@@ -120,7 +120,7 @@ class Solution(StrSplitSolution):
             # If this equation has no nonzero terms, skip it
             if not pivot_eq.terms:
                 continue
-            # Choose a nonzero term as the "pivot"; we will solve for it
+            # Choose a nonzero term as the "pivot"; we will eliminate it
             # NOTE In the context of matrices, selecting a pivot from
             # each row is usually done from left to right, though the
             # order doesn't matter for correctness here.
