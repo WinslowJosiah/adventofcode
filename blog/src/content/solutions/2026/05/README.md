@@ -238,10 +238,11 @@ class Solution(TextSolution):
 ```
 
 Each iteration of the search starts by popping a starting value from the left
-of the `deque`. We then go deeper by attempting to press each button starting
-from that value. And if we get a resulting value that we haven't yet seen in the
-`reachable` set, we add it to the set and append it to the unseen-values `deque`
-for later. This continues until we have no more unseen values left to try.
+of the unseen-values `deque`. We then go deeper by attempting to press each
+button starting from that value. And if we get a resulting value that we haven't
+yet seen in the `reachable` set, we add it to the set and append it to the right
+of the unseen-values `deque` for later. This continues until we have no more
+unseen values left to try.
 
 (Oh, and don't forget: our fancy microwave can't display more than 4 digits at a
 time, so any presses that bring the resulting value above 9999 do nothing and
