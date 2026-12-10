@@ -41,6 +41,12 @@ class Equation:
             if coeff != 0
         }
 
+    def __mul__(self, value: Fraction) -> Self:
+        return type(self)(
+            terms={name: coeff * value for name, coeff in self.terms.items()},
+            const=(self.const[0] * value, self.const[1] * value),
+        )
+
     def __itruediv__(self, value: Fraction) -> Self:
         for name, coeff in self.terms.items():
             self.terms[name] = coeff / value
@@ -67,15 +73,6 @@ class Equation:
             self.const[1] - other.const[1],
         )
         return self
-
-    def scaled(self, factor: Fraction) -> Self:
-        """
-        Return another version of this equation scaled up by `factor`.
-        """
-        return type(self)(
-            terms={name: coeff * factor for name, coeff in self.terms.items()},
-            const=(self.const[0] * factor, self.const[1] * factor),
-        )
 
 
 def parse_line(line: str) -> Equation:
@@ -135,7 +132,7 @@ class Solution(StrSplitSolution):
             # subtracting a scaled copy of this equation
             for other_eq in equations:
                 if other_eq is not pivot_eq and pivot in other_eq.terms:
-                    other_eq -= pivot_eq.scaled(other_eq.terms[pivot])
+                    other_eq -= pivot_eq * other_eq.terms[pivot]
 
         solved: dict[str, FractionPoint] = {}
         # Check each equation for solved variables
