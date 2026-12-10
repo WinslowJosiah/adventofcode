@@ -211,16 +211,16 @@ the longer the button sequences get.
 
 Instead, the right approach here seems to be [breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search).
 We can explore the consequences of pressing each button starting from 0, and
-save the unseen resulting values in a queue to try continuing from later; then
-we can explore pressing each button starting from each of _those_ values and
-save the unseen results for later, and so on until we stop reaching resulting
-values we haven't seen. This search approach is made most efficient using
-[`collections.deque()`](https://docs.python.org/3/library/collections.html#collections.deque),
-which allows us to continually remove items from one end and add items to the
-other end.
+save the unseen resulting values in a [queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type))
+to try continuing from later; then we can explore pressing each button starting
+from each of _those_ values and save the unseen results for later, and so on
+until we stop reaching resulting values we haven't seen.
 
-The search will start with a value of 0, which is reachable with zero button
-presses. The unseen-values `deque` will also start with a value of 0.
+Our queue will need to be able to efficiently remove items from one end and add
+items to the other end; Python's [`collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque)
+type is perfect here. The search will start with a value of 0, which is
+reachable with zero button presses; the unseen-values `deque` will also start
+with a value of 0.
 
 ```py title="2026\day05\solution.py" ins={1}
 from collections import deque
