@@ -401,9 +401,9 @@ __all__ = [
     "Position",
     "Rotation",
     "add_points",
+    "interior_area",
     "neighbors",
     "parse_grid",
-    "interior_area",
     "subtract_points",
     "taxicab_distance",
 ]
