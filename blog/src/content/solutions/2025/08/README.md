@@ -27,8 +27,8 @@ with the root of a tree, you must be able to _find_ its root; the operation
 which does this is called `find`. (Hence the name "union-find".)
 
 My implementation of this data structure is pretty standard. The only things it
-keeps track of are each item's `parent` (in its corresponding tree) and each
-set's `size` (which is stored only for the roots of each tree). Here's what I do
+keeps track of are each item's "parent" (in its corresponding tree) and each
+set's "size" (which is stored only for the roots of each tree). Here's what I do
 for the `union` and `find` functions -- and a small optimization I make for both
 of them:
 
@@ -52,21 +52,38 @@ merge.
 from collections import Iterable
 
 class UnionFind[T]:
-    def __init__(self, items: Iterable[T]):
-        items_list = list(items)
-        # NOTE An item is a root if and only if it is "its own parent".
-        self.parent = {item: item for item in items_list}
-        # Track the size of each tree at its root
-        self.size = {item: 1 for item in items_list}
+    def __init__(self, items: Iterable[T] | None = None):
+        self._parent: dict[T, T] = {}
+        self._size: dict[T, int] = {}
+        if items is None:
+            items = []
+        for item in items:
+            self.add(item)
+
+    def __contains__(self, item: object) -> bool:
+        return item in self._parent
+
+    def add(self, item: T):
+        if item in self:
+            return
+        # This item is a root; its "parent" in the tree is itself
+        self._parent[item] = item
+        # Its set has a size of 1
+        self._size[item] = 1
 
     def find(self, item: T) -> T:
+        if item not in self:
+            raise ValueError(f"{item} not in union-find")
         # Compress the path to the root
-        if self.parent[item] != item:
-            self.parent[item] = self.find(self.parent[item])
+        if self._parent[item] != item:
+            self._parent[item] = self.find(self.parent[item])
         # Now the item's "parent" will be the root of its set
-        return self.parent[item]
+        return self._parent[item]
 
     def union(self, item1: T, item2: T):
+        # Add items if not already present
+        for item in (item1, item2):
+            self.add(item)
         # Find the roots of both sets
         root1, root2 = self.find(item1), self.find(item2)
         # Do nothing if both sets are already the same
@@ -76,17 +93,17 @@ class UnionFind[T]:
         # Ensure root1 is the one with more descendants
         # NOTE This merging strategy is called "union by size", and it
         # helps keep the tree height low.
-        if self.size[root1] < self.size[root2]:
+        if self._size[root1] < self._size[root2]:
             root1, root2 = root2, root1
         # Make root1 the new root and update its stored size
-        self.parent[root2] = root1
-        self.size[root1] += self.size[root2]
+        self._parent[root2] = root1
+        self._size[root1] += self._size[root2]
         # root2 is no longer a root, so it shouldn't store a size
-        del self.size[root2]
+        del self._size[root2]
 
     @property
     def set_sizes(self) -> list[int]:
-        return list(self.size.values())
+        return list(self._size.values())
 ```
 
 (I also include a `set_sizes` property, because we need this information for
