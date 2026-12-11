@@ -22,7 +22,6 @@ class UnionFind[T]:
         """
         self._parent: dict[T, T] = {}
         self._size: dict[T, int] = {}
-
         if items is None:
             items = []
         for item in items:
@@ -70,7 +69,6 @@ class UnionFind[T]:
         """
         if item not in self:
             raise ValueError(f"{item} not in union-find")
-
         # Compress the path to the root
         if self._parent[item] != item:
             self._parent[item] = self.find(self._parent[item])
@@ -91,7 +89,6 @@ class UnionFind[T]:
         # Add items if not already present
         for item in (item1, item2):
             self.add(item)
-
         # Find the roots of both sets
         root1, root2 = self.find(item1), self.find(item2)
         # Do nothing if both sets are already the same
