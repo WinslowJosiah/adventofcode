@@ -290,7 +290,7 @@ to change this to find _all_ possible end states, as long as they end some
 shortest path. The end states we reach will be saved in an `end_states` list for
 our convenience.
 
-```py title="utils/pathfinding.py" ins={11,17,19-21,23-24}
+```py title="utils/pathfinding.py" ins={11,17,19-20,22-23}
 ...
 
 def find_shortest_paths[Node, State: PathState[Node]](  # pyright: ignore[reportGeneralTypeIssues]
@@ -309,8 +309,7 @@ def find_shortest_paths[Node, State: PathState[Node]](  # pyright: ignore[report
         if state.node == end_node:
             if shortest_distance is None:
                 shortest_distance = distance
-            # Continue until we exceed the shortest distance (so we find
-            # all ending states at the same distance)
+            # Stop searching if we exceed the shortest distance
             if distance > shortest_distance:
                 break
             end_states.append(state)

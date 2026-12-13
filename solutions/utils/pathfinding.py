@@ -92,6 +92,7 @@ def find_shortest_paths[Node, State: PathState[Node]](  # pyright: ignore[report
         *,
         get_transitions: Callable[[State], Iterable[tuple[State, int]]],
         heuristic: Callable[[Node, Node], int] | None = None,
+        find_all_paths: bool = True,
 ) -> PathResult[Node, State]:
     """
     Find the shortest paths between starting states and an ending node.
@@ -126,6 +127,9 @@ def find_shortest_paths[Node, State: PathState[Node]](  # pyright: ignore[report
         target_node)` as arguments and returns an estimated distance to
         reach the target. For grid-based pathfinding, Manhattan distance
         (a.k.a. taxicab distance) is commonly used.
+    find_all_paths : bool, default True
+        If true, find all shortest paths. If false, stop searching once
+        a single shortest path is found.
 
     Returns
     -------
@@ -203,11 +207,13 @@ def find_shortest_paths[Node, State: PathState[Node]](  # pyright: ignore[report
         if state.node == end_node:
             if shortest_distance is None:
                 shortest_distance = distance
-            # Continue until we exceed the shortest distance (so we find
-            # all ending states at the same distance)
+            # Stop searching if we exceed the shortest distance
             if distance > shortest_distance:
                 break
             end_states.append(state)
+            # Stop searching if we don't need to find all shortest paths
+            if not find_all_paths:
+                break
             continue
 
         # Skip if we've already found this state with a lower distance
