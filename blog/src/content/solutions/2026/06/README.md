@@ -41,7 +41,7 @@ But now we get to the hard part: _unfolding_ the graph into its square grid
 structure. Any given node of the graph may be difficult to place within the grid
 -- perhaps unless you see it _directly_ in some sort of [neat visualization](https://reddit.com/comments/1yea5ph)
 -- but we can get some clues by looking at a small example grid. Here, I've
-labelled the points of a 5x5 grid with `C` for corners, `E` for edges, and `I`
+labeled the points of a 5x5 grid with `C` for corners, `E` for edges, and `I`
 for interior points.
 
 ```text
@@ -176,9 +176,9 @@ Now, this still leaves the _rest_ of the grid to be populated with nodes -- and
 as far as I know, I can't apply the same guided-walking approach to this portion
 of the grid. But we can proceed piecemeal by examining the _shared connections_
 of the grid nodes that we've already populated. I'll illustrate this with a
-portion of a grid, with its points labelled `?` for unpopulated, `L` for the
-left neighbor, `U` for the upper neighbor, and `D` for the node diagonally
-up-left from the `?` node.
+portion of a grid, with its points labeled `?` for unpopulated, `L` for the left
+neighbor, `U` for the upper neighbor, and `D` for the node diagonally up-left
+from the `?` node.
 
 ```text
    *  *
