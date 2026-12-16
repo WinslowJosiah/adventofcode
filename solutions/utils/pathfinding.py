@@ -1,4 +1,13 @@
 # pyright: reportArgumentType=false
+__all__ = [
+    "NoPathError",
+    "PathResult",
+    "PathState",
+    "find_reachable_nodes",
+    "find_shortest_paths",
+    "taxicab_distance",
+]
+
 from collections.abc import Callable, Hashable, Iterable, Iterator
 from collections import defaultdict, deque
 from dataclasses import dataclass
@@ -323,13 +332,3 @@ def find_reachable_nodes[Node, State: PathState[Node]](  # pyright: ignore[repor
                 queue.append((distance + 1, next_state))
 
     return reachable
-
-
-__all__ = [
-    "NoPathError",
-    "PathResult",
-    "PathState",
-    "find_reachable_nodes",
-    "find_shortest_paths",
-    "taxicab_distance",
-]

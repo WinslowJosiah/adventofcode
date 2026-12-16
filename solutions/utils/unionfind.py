@@ -1,3 +1,7 @@
+__all__ = [
+    "UnionFind",
+]
+
 from collections.abc import Iterable
 
 
@@ -118,8 +122,3 @@ class UnionFind[T]:
             The sizes of all sets.
         """
         return list(self._size.values())
-
-
-__all__ = [
-    "UnionFind",
-]

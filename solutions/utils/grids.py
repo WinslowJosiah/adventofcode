@@ -1,3 +1,17 @@
+__all__ = [
+    "Direction",
+    "Grid",
+    "GridPoint",
+    "Position",
+    "Rotation",
+    "add_points",
+    "interior_area",
+    "neighbors",
+    "parse_grid",
+    "subtract_points",
+    "taxicab_distance",
+]
+
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from enum import IntEnum
 from itertools import pairwise, product
@@ -392,18 +406,3 @@ class Position(NamedTuple):
             Rotated position.
         """
         return type(self)(self.point, self.facing.rotate(towards))
-
-
-__all__ = [
-    "Direction",
-    "Grid",
-    "GridPoint",
-    "Position",
-    "Rotation",
-    "add_points",
-    "interior_area",
-    "neighbors",
-    "parse_grid",
-    "subtract_points",
-    "taxicab_distance",
-]
