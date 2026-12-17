@@ -23,7 +23,7 @@ Size breakdown (not counting the `z` input filename list):
 |  Day 08   |  212 |
 |    end    |   67 |
 |  commas   |    7 |
-| **TOTAL** |  966 |
+| **TOTAL** | 2048 |
 """
 
 # NOTE Ensure your input files exist at these locations. (I only put
