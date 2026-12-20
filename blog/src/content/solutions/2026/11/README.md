@@ -33,7 +33,7 @@ than a value. This means we can think of the conditions as checking whether
 This suggests that we could represent each instruction with four related values:
 `sign` and `x` for applying the instruction to an accumulator, and `condition`
 and `threshold` for checking its condition for an accumulator. We can easily
-create a class to hold these values -- I chose to use a [`typing.NamedTuple`](https://docs.python.org/3/library/typing.html#typing.NamedTuple),
+create a class to hold these values -- I chose to use a [`typing.NamedTuple`](https://docs.python.org/3/library/typing.html#typing.NamedTuple)
 -- and create some methods that handle both tasks. (Note that, in the case of an
 instruction _without_ a condition, I give `condition` the [obvious](https://pep20.org/#obvious)
 value of `None`.)
