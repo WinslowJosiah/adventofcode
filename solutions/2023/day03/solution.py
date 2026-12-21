@@ -7,6 +7,10 @@ import re
 from ...base import StrSplitSolution, answer
 
 
+SYMBOL_REGEX = re.compile(r"[^\d.]")
+GEAR_REGEX = re.compile(r"\*")
+
+
 class Solution(StrSplitSolution):
     """
     Solution for Advent of Code 2023 Day 3.
@@ -24,7 +28,6 @@ class Solution(StrSplitSolution):
     @answer(556367)
     def part_1(self) -> int:
         grid = self._pad_input()
-        RE_SYMBOL = re.compile(r"[^\d.]")
 
         total = 0
         for row_index, row in enumerate(grid):
@@ -34,7 +37,7 @@ class Solution(StrSplitSolution):
 
                 # Check for symbols in previous, current, and next rows
                 if any(
-                    RE_SYMBOL.search(
+                    SYMBOL_REGEX.search(
                         grid[symbol_row_index], start - 1, end + 1,
                     )
                     for symbol_row_index in range(row_index - 1, row_index + 2)
@@ -46,7 +49,6 @@ class Solution(StrSplitSolution):
     @answer(89471771)
     def part_2(self) -> int:
         grid = self._pad_input()
-        RE_GEAR = re.compile(r"\*")
 
         gears: dict[tuple[int, int], list[int]] = defaultdict(list)
         for row_index, row in enumerate(grid):
@@ -56,7 +58,7 @@ class Solution(StrSplitSolution):
 
                 # Find gears in previous, current, and next rows
                 for gear_row_index in range(row_index - 1, row_index + 2):
-                    for gear_match in RE_GEAR.finditer(
+                    for gear_match in GEAR_REGEX.finditer(
                         grid[gear_row_index], start - 1, end + 1,
                     ):
                         gear_pos = gear_row_index, gear_match.start()

@@ -52,13 +52,8 @@ or a dot (`.`). We'll [`re.compile`](https://docs.python.org/3/library/re.html#r
 that pattern to make it more efficient to search for it repeatedly (and let us
 specify a starting and ending position for our searches).
 
-```py title="2023\day03\solution.py" ins={5}
-...
-
-class Solution(StrSplitSolution):
-    def part_1(self) -> int:
-        RE_SYMBOL = re.compile(r"[^\d.]")
-        ...
+```py title="2023\day03\solution.py" ins={1}
+SYMBOL_REGEX = re.compile(r"[^\d.]")
 ```
 
 The area around the number (in which we want to search for symbols) extends from
@@ -80,7 +75,7 @@ class Solution(StrSplitSolution):
 
                 # Check for symbols in previous, current, and next rows
                 if any(
-                    RE_SYMBOL.search(
+                    SYMBOL_REGEX.search(
                         self.input[symbol_row_index], start - 1, end + 1,
                     )
                     for symbol_row_index in range(row_index - 1, row_index + 2)
@@ -113,7 +108,6 @@ class Solution(StrSplitSolution):
 
     def part_1(self) -> int:
         grid = self._pad_input()
-        RE_SYMBOL = re.compile(r"[^\d.]")
 
         total = 0
         for row_index, row in enumerate(grid):
@@ -122,7 +116,7 @@ class Solution(StrSplitSolution):
 
                 # Check for symbols in previous, current, and next rows
                 if any(
-                    RE_SYMBOL.search(
+                    SYMBOL_REGEX.search(
                         grid[symbol_row_index], start - 1, end + 1,
                     )
                     for symbol_row_index in range(row_index - 1, row_index + 2)
@@ -142,16 +136,16 @@ the list of part numbers that see it. Each part number can be appended in a
 nested loop like so (modifying the regex from Part 1 to find all occurrences of
 gears):
 
-```py title="2023\day03\solution.py" ins={1,9,11,17-23}
+```py title="2023\day03\solution.py" ins={1,3,11,17-23}
 from collections import defaultdict
 ...
+GEAR_REGEX = re.compile(r"\*")
 
 class Solution(StrSplitSolution):
     ...
 
     def part_2(self) -> int:
         grid = self._pad_input()
-        RE_GEAR = re.compile(r"\*")
 
         gears: dict[tuple[int, int], list[int]] = defaultdict(list)
         for row_index, row in enumerate(grid):
@@ -161,7 +155,7 @@ class Solution(StrSplitSolution):
 
                 # Find gears in previous, current, and next rows
                 for gear_row_index in range(row_index - 1, row_index + 2):
-                    for gear_match in RE_GEAR.finditer(
+                    for gear_match in GEAR_REGEX.finditer(
                         grid[gear_row_index], start - 1, end + 1,
                     ):
                         gear_pos = gear_row_index, gear_match.start()
