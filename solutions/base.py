@@ -4,11 +4,16 @@ from functools import wraps
 import inspect
 from pprint import pprint
 from typing import (
-    Any, TYPE_CHECKING, TypeVar, cast, final, get_origin, overload,
+    Any, Protocol, TYPE_CHECKING, TypeVar, cast, final, get_origin, overload,
 )
 
 if TYPE_CHECKING:
     from _typeshed import FileDescriptorOrPath
+
+
+class CachedCallable(Protocol):
+    def __call__(self, *args: object, **kwargs: object) -> object: ...
+    def cache_clear(self): ...
 
 
 class AocException(Exception):
@@ -61,7 +66,7 @@ class BaseSolution[I: InputType]:
     # HACK This will contain any cached functions used in the solution,
     # so that the function that benchmarks them can clear their caches
     # on every run.
-    _cached_functions: tuple[Callable[..., Any], ...] | None
+    _cached_functions: tuple[CachedCallable, ...] | None
 
     def __init__(
             self,
@@ -214,7 +219,7 @@ class BaseSolution[I: InputType]:
     @final
     def debug(
             self,
-            *objects: Any,
+            *objects: object,
             trailing_newline : bool = False,
             pretty: bool = False,
     ):
