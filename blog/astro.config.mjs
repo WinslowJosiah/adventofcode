@@ -46,6 +46,7 @@ export default defineConfig({
   ],
   markdown: {
     gfm: true,
+    // TODO Migrate to Satteri
     processor: unified(),
     remarkPlugins: [
       remarkDirective,
