@@ -1,5 +1,5 @@
 // @ts-check
-import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 import astroExpressiveCode from "astro-expressive-code";
@@ -46,6 +46,7 @@ export default defineConfig({
   ],
   markdown: {
     gfm: true,
+    processor: unified(),
     remarkPlugins: [
       remarkDirective,
       // @ts-ignore: This plugin isn't typed correctly

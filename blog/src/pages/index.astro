@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 import { Content as IndexContent } from "../components/Index.md";
 
 const NUM_RECENT_YEARS = 3;
-const NUM_RECENT_POSTS = 5;
+const NUM_RECENT_POSTS = 6;
 
 const posts = await getSolutionsByYear();
 
@@ -20,26 +20,22 @@ const newestPosts = thisYearsPosts
 ---
 <Layout>
 	<nav>
+		{
+			/* HACK The whitespace behavior changed from Astro v6 to v7, making this
+			<pre> tag look super scuffed. */
+		}
 		<pre>C:.
 <!--├───<a href="/concepts">concepts</a>
 │   └───...
 -->└───<a href="/solutions">solutions</a>
 {recentYears.map((year, index) => (
-	<>
-		{"    ├───"}
-		<a href={`/solutions/${year}`}>{year}</a><br />{
-			index === 0 && (
-				<>
-					{showEllipsis && "    │   ├───...\n"}
-					{newestPosts?.map((post, postIndex) => (
-						<>
-							{postIndex !== newestPosts.length - 1 ? "    │   ├───" : "    │   └───"}
-							<a href={`/solutions/${post.id}`}>Day {post.data.day}</a>: {post.data.title}</><br />
-					))}
-				</>
-			)
-		}
-	</>
+	<>{"    ├───"}<a href={`/solutions/${year}`}>{year}</a><br/>{
+		index === 0 && (
+			<>{showEllipsis && "    │   ├───...\n"}{newestPosts?.map((post, postIndex) => (
+					<>{postIndex !== newestPosts.length - 1 ? "    │   ├───" : "    │   └───"}<a href={`/solutions/${post.id}`}>Day {post.data.day}</a>: {post.data.title}</><br/>
+			))}</>
+		)
+	}</>
 ))}    └───...</pre>
 	</nav>
 
