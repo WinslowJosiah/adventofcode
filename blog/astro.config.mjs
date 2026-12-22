@@ -45,30 +45,31 @@ export default defineConfig({
     mdx(),
   ],
   markdown: {
-    gfm: true,
     // TODO Migrate to Satteri
-    processor: unified(),
-    remarkPlugins: [
-      remarkDirective,
-      // @ts-ignore: This plugin isn't typed correctly
-      remarkDirectiveRehype,
-      remarkDirectiveSugar,
-      remarkAdmonitions,
-      remarkMath,
-    ],
-    rehypePlugins: [
-      rehypeHeadingIds,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: "wrap",
-        },
+    processor: unified({
+      gfm: true,
+      remarkPlugins: [
+        remarkDirective,
+        // @ts-ignore: This plugin isn't typed correctly
+        remarkDirectiveRehype,
+        remarkDirectiveSugar,
+        remarkAdmonitions,
+        remarkMath,
       ],
-      // HACK I want to be able to copy the LaTeX source from the SVGs that
-      // MathJax renders. Copying their plugin and changing one part seems to be
-      // the only way to do this without including the MathJax source on the
-      // page and having the MathJax script render it on the client.
-      rehypeMathjaxCopySvg,
-    ],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: "wrap",
+          },
+        ],
+        // HACK I want to be able to copy the LaTeX source from the SVGs that
+        // MathJax renders. Copying their plugin and changing one part seems to
+        // be the only way to do this without including the MathJax source on
+        // the page and having the MathJax script render it on the client.
+        rehypeMathjaxCopySvg,
+      ],
+    }),
   },
 });
